@@ -4,8 +4,136 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test REPO</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #1a0033, #2a1a4a);
+            color: white;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-bottom: 50px;
+            font-size: 2.8rem;
+        }
+
+        .sleep-btn {
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            background: linear-gradient(45deg, #9b6cff, #ff6bcb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(155, 108, 255, 0.5);
+            transition: all 0.4s;
+        }
+
+        .sleep-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(155, 108, 255, 0.6);
+        }
+
+        /* Sleep Modal */
+        .sleep-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(10, 5, 30, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-container {
+            text-align: center;
+        }
+
+        .cat {
+            font-size: 140px;
+            margin-bottom: 20px;
+            animation: breathe 4s infinite ease-in-out;
+            filter: drop-shadow(0 0 20px #ff9ef5);
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.08) translateY(-20px); }
+        }
+
+        .zzz {
+            font-size: 2.5rem;
+            animation: zzz-float 2.5s infinite ease-in-out;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        @keyframes zzz-float {
+            0% { transform: translateY(0); opacity: 0.4; }
+            50% { transform: translateY(-15px); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0.4; }
+        }
+
+        .sleep-text {
+            color: #c4b5fd;
+            font-size: 1.5rem;
+            margin: 15px 0 30px;
+        }
+
+        .close-btn {
+            padding: 12px 35px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>Wendel</h1>
+    <h1>Hello Pare 👋</h1>
+    
+    <button class="sleep-btn" id="sleepBtn">
+        Make Me Sleep 😴
+    </button>
+
+    <!-- Sleepy Anime Cat Modal -->
+    <div class="sleep-modal" id="sleepModal">
+        <div class="cat-container">
+            <div class="cat">🐾😺</div>
+            <div>
+                <span class="zzz">Z</span>
+                <span class="zzz">z</span>
+                <span class="zzz">z</span>
+            </div>
+            <p class="sleep-text">Drifting off to sleep...</p>
+            <button class="close-btn" id="closeBtn">Wake Up</button>
+        </div>
+    </div>
+
+    <script>
+        const sleepBtn = document.getElementById('sleepBtn');
+        const sleepModal = document.getElementById('sleepModal');
+        const closeBtn = document.getElementById('closeBtn');
+
+        sleepBtn.addEventListener('click', () => {
+            sleepModal.style.display = 'flex';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sleepModal.style.display = 'none';
+        });
+
+        // Close when clicking outside
+        sleepModal.addEventListener('click', (e) => {
+            if (e.target === sleepModal) {
+                sleepModal.style.display = 'none';
+            }
+        });
+    </script>
 </body>
 </html>
